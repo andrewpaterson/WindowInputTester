@@ -6,7 +6,7 @@
 #
 # From the folder the WindowInputTester repository and CommonLibraries are in:
 #
-#   cmake -S WindowInputTester -B build/WindowInputTester -G Ninja -DCMAKE_BUILD_TYPE=Debug
+#   cmake -S WindowInputTester -B build/WindowInputTester -DCMAKE_BUILD_TYPE=Debug
 #   cmake --build build/WindowInputTester
 #   cd WindowInputTester/WindowInputTester && ../../build/WindowInputTester/WindowInputTester
 #
