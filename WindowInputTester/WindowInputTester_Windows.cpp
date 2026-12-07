@@ -25,26 +25,13 @@ int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLin
 	InitWindowInputTesterGlobals();
 
 	{
-		Ptr<CWinGDIWindowFactory>		pNativeFactory;
-		Ptr<CVulkanWinGDIWindowFactory>	pVulkanFactory;
-		CWinInput						cWinInput;
-		CChars							szCommandLine;
+		Ptr<CWinGDIWindowFactory>	pNativeFactory;
+		CWinInput					cWinInput;
+		CChars						szCommandLine;
 
 		//Rooted while the tester runs.  Its windows hold it too, so it's freed after the last of them.
 		szCommandLine.Init(lpCmdLine);
-		if (szCommandLine.Contains("-vulkan"))
-		{
-			pVulkanFactory = OMalloc<CVulkanWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
-			if (pVulkanFactory->IsReady())
-			{
-				pNativeFactory = pVulkanFactory;
-			}
-			pVulkanFactory = NULL;
-		}
-		if (pNativeFactory.IsNull())
-		{
-			pNativeFactory = OMalloc<CWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
-		}
+		pNativeFactory = CreateVulkanOrGDIWindowFactory(szCommandLine.Contains("-vulkan"), &gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
 		szCommandLine.Kill();
 		ORoot()->Add(pNativeFactory);
 
