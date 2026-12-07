@@ -12,9 +12,9 @@
 //
 // The window input tester on Linux.  Run from the WindowInputTester
 // directory, the resources and WinInputLib's XML are found relative to it.
-// -vulkan draws the window's canvases with Vulkan and presents through a
-// swapchain (CommonLibraries' WindowLib/Vulkan.txt step 6), if there's a
-// device that can; otherwise X11Lib's.
+// The window's canvases are drawn with Vulkan and presented through a
+// swapchain (CommonLibraries' WindowLib/Vulkan.txt), if there's a device
+// that can; otherwise, and with -gdi, X11Lib's.
 //
 //////////////////////////////////////////////////////////////////////////
 int main(int argc, char* argv[])
@@ -24,12 +24,12 @@ int main(int argc, char* argv[])
 	int		i;
 
 	InitWindowInputTesterGlobals();
-	bVulkan = false;
+	bVulkan = true;
 	for (i = 1; i < argc; i++)
 	{
-		if (StringCompare(argv[i], "-vulkan") == 0)
+		if (StringCompare(argv[i], "-gdi") == 0)
 		{
-			bVulkan = true;
+			bVulkan = false;
 		}
 	}
 

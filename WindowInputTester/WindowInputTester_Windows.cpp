@@ -12,9 +12,9 @@
 
 //////////////////////////////////////////////////////////////////////////
 //
-// -vulkan draws the window's canvases with Vulkan and presents through a
-// swapchain (CommonLibraries' Vulkan.txt step 4c), if there's a device
-// that can; otherwise GDI.
+// The window's canvases are drawn with Vulkan and presented through a
+// swapchain (CommonLibraries' WindowLib/Vulkan.txt), if there's a device
+// that can; otherwise, and with -gdi, GDI.
 //
 //////////////////////////////////////////////////////////////////////////
 int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLine, int nCmdShow)
@@ -31,7 +31,7 @@ int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLin
 
 		//Rooted while the tester runs.  Its windows hold it too, so it's freed after the last of them.
 		szCommandLine.Init(lpCmdLine);
-		pNativeFactory = CreateVulkanOrGDIWindowFactory(szCommandLine.Contains("-vulkan"), &gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
+		pNativeFactory = CreateVulkanOrGDIWindowFactory(!szCommandLine.Contains("-gdi"), &gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
 		szCommandLine.Kill();
 		ORoot()->Add(pNativeFactory);
 
