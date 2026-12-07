@@ -129,6 +129,7 @@ bool CVRMLCanvasDraw::Draw(Ptr<CCanvas> pCanvas)
 	{
 		mcTarget.Clear(muiBackground);
 		mcRasteriser.Draw(&mpMesh, &mcCamera, &mcTarget);
+		mpImage->Changed();  //Drawn through the target's pointer to its pixels.
 		mbDirty = false;
 	}
 	return mpCelDraw->Draw(pCanvas);
