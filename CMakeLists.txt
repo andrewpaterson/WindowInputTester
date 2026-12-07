@@ -1,6 +1,6 @@
 # Linux build of the window input tester (BaseLib + StandardLib + SupportLib + RasterLib + RenderLib + RasterRenderLib + VulkanLib + SceneViewLib + InputLib + WindowLib + X11Lib + the
 # tester's sources).
-# VulkanLib needs Vulkan's headers to build (the SDK, or libvulkan-dev); it loads libvulkan.so.1 when a scene is shown.
+# VulkanLib's Vulkan headers are CommonLibraries' ThirdParty/Vulkan-Headers; it loads libvulkan.so.1 when a scene is shown.
 #
 # 64-bit only: there is no 32-bit libX11 installed.  Needs libx11-dev and libxext-dev.
 #
@@ -27,7 +27,6 @@ set(COMMON_DIR "${CODAPHELA_ROOT}/CommonLibraries/Libraries")
 
 include("${COMMON_DIR}/../CMake/Codaphela.cmake")
 
-find_path(VULKAN_INCLUDE_DIR vulkan/vulkan.h HINTS "$ENV{VULKAN_SDK}/include" REQUIRED)
 codaphela_options(ONLY_64 "${COMMON_DIR}" "${VULKAN_INCLUDE_DIR}")
 
 codaphela_solution("${CMAKE_CURRENT_SOURCE_DIR}/WindowInputTester.sln" PROGRAMS WindowInputTester)
