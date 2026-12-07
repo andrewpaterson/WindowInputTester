@@ -2,14 +2,19 @@
 #include <windows.h>
 #include "BaseLib/LeakDetector.h"
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/Chars.h"
 #include "StandardLib/Objects.h"
 #include "WinGdiLib/WinGDIWindowFactory.h"
+#include "VulkanWindowLib/VulkanWinGDIWindowFactory.h"
 #include "WinInputLib/WinInput.h"
 #include "WindowInputTesterApp.h"
 
 
 //////////////////////////////////////////////////////////////////////////
 //
+// -vulkan draws the window's canvases with Vulkan and presents through a
+// swapchain (CommonLibraries' Vulkan.txt step 4c), if there's a device
+// that can; otherwise GDI.
 //
 //////////////////////////////////////////////////////////////////////////
 int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLine, int nCmdShow)
@@ -20,11 +25,27 @@ int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLin
 	InitWindowInputTesterGlobals();
 
 	{
-		Ptr<CWinGDIWindowFactory>	pNativeFactory;
-		CWinInput					cWinInput;
+		Ptr<CWinGDIWindowFactory>		pNativeFactory;
+		Ptr<CVulkanWinGDIWindowFactory>	pVulkanFactory;
+		CWinInput						cWinInput;
+		CChars							szCommandLine;
 
 		//Rooted while the tester runs.  Its windows hold it too, so it's freed after the last of them.
-		pNativeFactory = OMalloc<CWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
+		szCommandLine.Init(lpCmdLine);
+		if (szCommandLine.Contains("-vulkan"))
+		{
+			pVulkanFactory = OMalloc<CVulkanWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
+			if (pVulkanFactory->IsReady())
+			{
+				pNativeFactory = pVulkanFactory;
+			}
+			pVulkanFactory = NULL;
+		}
+		if (pNativeFactory.IsNull())
+		{
+			pNativeFactory = OMalloc<CWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "WindowInputTester");
+		}
+		szCommandLine.Kill();
 		ORoot()->Add(pNativeFactory);
 
 		//The app's input reads the devices from the XML, then adds these.

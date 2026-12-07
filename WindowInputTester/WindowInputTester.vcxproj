@@ -181,6 +181,9 @@
     <ProjectReference Include="..\..\CommonLibraries\Libraries\VulkanLib\VulkanLib.vcxproj">
       <Project>{6f1c2e9a-4b7d-4c3e-9a51-0d8e7b2f4c16}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\..\CommonLibraries\Libraries\VulkanWindowLib\VulkanWindowLib.vcxproj">
+      <Project>{c7ac7120-bd00-4d09-afe2-0287756a31f9}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\..\CommonLibraries\Libraries\SceneViewLib\SceneViewLib.vcxproj">
       <Project>{2f25a079-28eb-45d5-8fa2-d9b37574cf14}</Project>
     </ProjectReference>
