@@ -8,7 +8,7 @@
 
 
 #define WINDOW_INPUT_TESTER_SNAPSHOT_TICKS		10
-#define WINDOW_INPUT_TESTER_SNAPSHOT_FILENAME	"Output/Snapshot.png"
+#define WINDOW_INPUT_TESTER_SNAPSHOT_FILENAME	"Output" _FS_ "Snapshot.png"
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -64,7 +64,7 @@ void CWindowInputTesterTick::Tick(Ptr<CWindow> pWindow, int64 iUpdateTimeInMilli
 		if (miSnapshotTicks == 0)
 		{
 			cFileUtil.TouchDir(WINDOW_INPUT_TESTER_SNAPSHOT_FILENAME, true);
-			SavePNG(pWindow->GetCanvas()->GetImageOrNull(), WINDOW_INPUT_TESTER_SNAPSHOT_FILENAME);
+			SavePNG(pWindow->GetCanvas()->ReadPixels(), WINDOW_INPUT_TESTER_SNAPSHOT_FILENAME);
 		}
 		else
 		{
