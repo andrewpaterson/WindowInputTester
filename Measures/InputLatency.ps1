@@ -13,6 +13,9 @@ the script stops: nothing is typed into another program.  Don't touch the keyboa
   -Scene Drag      Drags the window by its title bar for -DragMs, and back.
   -Scene ClientDrag  Presses at -ClickX,-ClickY (client space) and moves the pointer away and back for -DragMs (a part
                    dragged in LogiCim), then lets go.
+  -Scene Clicks    Clicks twice at -ClickX,-ClickY (client space), -GapMs apart, -Count times, -IntervalMs between
+                   pairs: whether each pair is a double click however late the window reads it (WindowLib's probe
+                   logs each press's click count).
   -Scene LongWork  Watches the window for -WatchMs: whether Windows says it is hung, and whether a drag of its title bar
                    moves it, -DragAtMs after the start (the program's own WINDOW_INPUT_TESTER_LONG_WORK makes the work).
 
@@ -30,9 +33,10 @@ param(
 	[string]$WorkDir = "",
 	[Parameter(Mandatory=$true)][string]$Out,
 	[hashtable]$Env = @{},
-	[ValidateSet("Keys", "Drag", "ClientDrag", "LongWork")][string]$Scene = "Keys",
+	[ValidateSet("Keys", "Drag", "ClientDrag", "Clicks", "LongWork")][string]$Scene = "Keys",
 	[int]$Count = 300,
 	[int]$IntervalMs = 120,
+	[int]$GapMs = 400,
 	[int]$HoldMs = 30,
 	[int[]]$Keys = @(0x41),
 	[string]$Prelude = "",
@@ -249,7 +253,7 @@ try
 	Bring-ToFront $Window
 	Assert-Foreground $Window
 
-	if (($ClickX -ge 0) -and ($ClickY -ge 0) -and ($Scene -ne "ClientDrag"))
+	if (($ClickX -ge 0) -and ($ClickY -ge 0) -and ($Scene -ne "ClientDrag") -and ($Scene -ne "Clicks"))
 	{
 		$Point = New-Object LatencyNative+POINT
 		$Point.X = $ClickX
@@ -332,6 +336,28 @@ try
 		[LatencyNative]::LeftButton($false)
 		Write-Mark "inject" "dragend" 0
 		Start-Sleep -Milliseconds 500
+	}
+	elseif ($Scene -eq "Clicks")
+	{
+		$Point = New-Object LatencyNative+POINT
+		$Point.X = $ClickX
+		$Point.Y = $ClickY
+		[LatencyNative]::ClientToScreen($Window, [ref]$Point) | Out-Null
+		[LatencyNative]::SetCursorPos($Point.X, $Point.Y) | Out-Null
+		Start-Sleep -Milliseconds 300
+		for ($i = 0; $i -lt $Count; $i++)
+		{
+			foreach ($Click in @(1, 2))
+			{
+				Assert-Foreground $Window
+				Write-Mark "inject" "click" $Click
+				[LatencyNative]::LeftButton($true)
+				Start-Sleep -Milliseconds 30
+				[LatencyNative]::LeftButton($false)
+				if ($Click -eq 1) { Start-Sleep -Milliseconds ([Math]::Max(1, $GapMs - 30)) }
+			}
+			Start-Sleep -Milliseconds $IntervalMs
+		}
 	}
 	elseif ($Scene -eq "LongWork")
 	{

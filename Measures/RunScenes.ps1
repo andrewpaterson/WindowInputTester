@@ -57,6 +57,10 @@ $Scenes = @(
 		Run = @{ Scene = "Drag"; DragMs = 2000; SettleMs = 6000 } },
 	@{ Name = "S5"; Exe = $LogiCim; Dir = $LogiCimDir; Args = $Renderer; Env = @{ LOGICIM_IMPORT = $Board };
 		Run = @{ Scene = "ClientDrag"; ClickX = 640; ClickY = 400; DragMs = 3000; SettleMs = 8000; Kill = $true } },
+	#Two clicks 400 ms apart on a text, every paint 600 ms: read a paint apart they'd be two clicks if judged when read.
+	@{ Name = "S7"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer;
+		Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "600"; WINDOW_INPUT_TESTER_OPEN = "$Root\CommonLibraries\Libraries\WindowLib\WindowThreads.txt" };
+		Run = @{ Scene = "Clicks"; ClickX = 300; ClickY = 300; Count = 12; GapMs = 400; IntervalMs = 1500; SettleMs = 4000 } },
 	@{ Name = "S6"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer; Env = @{ WINDOW_INPUT_TESTER_LONG_WORK = "6000,8000" };
 		Run = @{ Scene = "LongWork"; WatchMs = 16000; DragAtMs = 10500; SettleMs = 1000 } }  #The drag once Windows says it is hung.
 )

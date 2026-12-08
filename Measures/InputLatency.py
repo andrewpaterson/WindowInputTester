@@ -162,6 +162,36 @@ def long_work(driver, probe, out):
 		out.append("Longest time between paints: %.1f ms" % (max(gaps) / 1000.0))
 
 
+def clicks(driver, probe, out):
+	injected = [e for e in driver if e[1] == "inject" and e[2] == "click"]
+	counts = [e[3] for e in probe if e[1] == "clicks" and e[2] == "count"]
+	reads = [e[0] for e in probe if e[1] == "input" and e[2] == "Button_1" and e[3] == 1]
+	pairs = len(injected) // 2
+	doubles = 0
+	late = 0
+	late_doubles = 0
+	gaps = []
+	for i in range(pairs):
+		double = (2 * i + 1 < len(counts)) and (counts[2 * i + 1] == 2)
+		doubles += 1 if double else 0
+		if 2 * i + 1 < len(reads):
+			gap = reads[2 * i + 1] - reads[2 * i]
+			gaps.append(gap)
+			#Judged by when each press was read, as before WindowThreads.txt's item B, a gap over half a second is two clicks.
+			if gap > 500000:
+				late += 1
+				late_doubles += 1 if double else 0
+	injected_gaps = [injected[2 * i + 1][0] - injected[2 * i][0] for i in range(pairs)]
+	out.append("Pairs of clicks: %d, %d of them double clicks" % (pairs, doubles))
+	out.append("  " + describe("apart", injected_gaps))
+	out.append("  " + describe("read", gaps))
+	out.append("  read more than 500 ms apart: %d, of which double clicks: %d" % (late, late_doubles))
+	start = next(e[0] for e in driver if e[1] == "measure" and e[2] == "start")
+	end = next(e[0] for e in driver if e[1] == "measure" and e[2] == "end")
+	starts, durations, gaps = paints_in(probe, start, end)
+	out.append("  " + describe("paint", durations))
+
+
 def main():
 	if len(sys.argv) != 2:
 		print(__doc__)
@@ -172,6 +202,8 @@ def main():
 	out = [base]
 	if any(e[1] == "inject" and e[2] == "key" for e in driver):
 		keys(driver, probe, out)
+	elif any(e[1] == "inject" and e[2] == "click" for e in driver):
+		clicks(driver, probe, out)
 	elif any(e[1] == "hung" for e in driver):
 		long_work(driver, probe, out)
 	elif any(e[1] == "inject" and e[2] == "dragstart" for e in driver):
