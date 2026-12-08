@@ -5,8 +5,6 @@
 #include "StandardLib/ClassDefines.h"
 #include "SupportLib/PNGWriter.h"
 #include "WindowLib/Window.h"
-#include "FileMenuListener.h"
-#include "TabNameListener.h"
 #include "WindowInputTesterTick.h"
 
 
@@ -18,13 +16,12 @@
 //
 //
 //////////////////////////////////////////////////////////////////////////
-void CWindowInputTesterTick::Init(SWindowInputTesterDialogs* psDialogs)
+void CWindowInputTesterTick::Init(void)
 {
 	PreInit();
 
 	CWindowTick::Init();
 	miSnapshotTicks = WINDOW_INPUT_TESTER_SNAPSHOT_TICKS;
-	mpsDialogs = psDialogs;
 	ReadMeasures();
 
 	PostInit();
@@ -83,15 +80,6 @@ void CWindowInputTesterTick::Tick(Ptr<CWindow> pWindow, int64 iUpdateTimeInMilli
 	}
 
 	Measures(pWindow, iTotalTimeInMillieconds);
-
-	if (mpsDialogs->pcFileMenu)
-	{
-		mpsDialogs->pcFileMenu->ShowDialog();
-	}
-	if (mpsDialogs->pcTabNames)
-	{
-		mpsDialogs->pcTabNames->ShowDialog();
-	}
 }
 
 

@@ -113,13 +113,14 @@ void CTabNameListener::TabDoubleClicked(CTabComponent* pcTab)
 	if ((uiIndex != ARRAY_ELEMENT_NOT_FOUND) && !IsInputPage(mpTabbed->GetPage(uiIndex)))
 	{
 		mpRenameTab = pcTab;
+		mpOwner->Post(this, &CTabNameListener::ShowDialog);
 	}
 }
 
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Called by the window's tick.  Asks for the new name of the tab double
+// Posted by TabDoubleClicked.  Asks for the new name of the tab double
 // clicked, if any and it hasn't been closed since.
 //
 //////////////////////////////////////////////////////////////////////////

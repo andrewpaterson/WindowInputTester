@@ -36,7 +36,6 @@ protected:
 	Ptr<CTabNameListener>		mpTabNameListener;
 	SDialogLook					msDialogLook;
 	Ptr<CPasteHistoryDialog>	mpPasteHistory;  //Paste from History (Control+Shift+V): what the clipboard's history chooses with.
-	SWindowInputTesterDialogs	msDialogs;  //The window's tick shows the dialogs the listeners ask for.
 	Ptr<CInput>					mpInput;
 	Ptr<CWindowInputSource>		mpInputSource;
 	CComponentInput				mcComponentInput;

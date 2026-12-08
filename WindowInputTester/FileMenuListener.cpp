@@ -133,7 +133,7 @@ Ptr<CTabComponent> CFileMenuListener::AddEditorTab(const char* szName, const cha
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Asks for the item's dialog, shown next tick.
+// Asks for the item's dialog, shown from a posted call.
 //
 //////////////////////////////////////////////////////////////////////////
 void CFileMenuListener::MenuItemClicked(CMenuItem* pcItem)
@@ -154,12 +154,16 @@ void CFileMenuListener::MenuItemClicked(CMenuItem* pcItem)
 	{
 		meDialog = FMD_SaveFile;
 	}
+	if (meDialog != FMD_None)
+	{
+		mpWindow->Post(this, &CFileMenuListener::ShowDialog);
+	}
 }
 
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Called by the window's tick.  Shows the dialog asked for, if any.
+// Posted by MenuItemClicked.  Shows the dialog asked for, if any.
 //
 //////////////////////////////////////////////////////////////////////////
 void CFileMenuListener::ShowDialog(void)

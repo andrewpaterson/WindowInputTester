@@ -6,8 +6,8 @@
 
 
 //Double clicking a tab other than the Input tab asks for its new name with AskTabName.  OK renames it.  The double
-//click (TabDoubleClicked, on the tabbed container's double click event) only asks for the dialog; the window's tick
-//shows it with ShowDialog.
+//click (TabDoubleClicked, on the tabbed container's double click event) only asks for the dialog, posting ShowDialog
+//to the window.
 class CTabNameListener : public CObject
 {
 CONSTRUCTABLE(CTabNameListener);
@@ -16,7 +16,7 @@ protected:
 	Ptr<CWindow>		mpOwner;
 	SDialogLook*		mpsLook;
 	Ptr<CTabbedContainer>	mpTabbed;
-	Ptr<CTabComponent>	mpRenameTab;  //The tab to ask the name of next tick, NULL for none.
+	Ptr<CTabComponent>	mpRenameTab;  //The tab ShowDialog, posted, asks the name of, NULL for none.
 
 public:
 	void	Init(Ptr<CWindow> pOwner, SDialogLook* psLook, Ptr<CTabbedContainer> pTabbed);

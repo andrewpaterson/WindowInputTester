@@ -28,8 +28,8 @@ enum EFileMenuDialog
 //and an editor for any other.  A file that can't be read adds no tab, and a message says why.  Save File asks for a file to save the selected editor
 //tab's text to, starting on the file it was last loaded from or saved to, and renames the tab after it; it does
 //nothing if the selected tab isn't an editor.
-//Clicking an item (MenuItemClicked, on the menu bar's item click event) only asks for its dialog; the window's tick
-//shows it with ShowDialog.
+//Clicking an item (MenuItemClicked, on the menu bar's item click event) only asks for its dialog, posting ShowDialog
+//to the window: a dialog isn't shown from input, nor from a tick (CWindow::ShowModal).
 class CFileMenuListener : public CObject
 {
 CONSTRUCTABLE(CFileMenuListener);
@@ -49,7 +49,7 @@ protected:
 	Ptr<CFileChooser>		mpChooser;  //While Load or Save's chooser is shown.
 	CChars					mszLastFile;  //The file last opened or saved, empty if none has been.
 	int						miNextEditor;  //The number in the next tab's suggested name.
-	EFileMenuDialog			meDialog;  //The dialog to show next tick.
+	EFileMenuDialog			meDialog;  //The dialog ShowDialog, posted, shows.
 
 public:
 	void					Init(Ptr<CWindow> pWindow, SDialogLook* psLook, Ptr<CFontColours> pFontColours, Ptr<CTabbedContainer> pTabbed, Ptr<CMenuContainer> pFileMenu);

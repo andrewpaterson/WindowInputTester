@@ -25,8 +25,6 @@ void CWindowInputTesterApp::Init(void)
 	PreInit();
 
 	memset(&msDialogLook, 0, sizeof(SDialogLook));
-	msDialogs.pcFileMenu = NULL;
-	msDialogs.pcTabNames = NULL;
 	mbValid = false;
 	mbInputs = false;
 
@@ -61,7 +59,7 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 	{
 		pBackground = OMalloc<CClearCanvasDraw>(0);
 	}
-	mpWindow = OMalloc<CWindow>("Window Input Tester", pcNativeFactory, OMalloc<CWindowInputTesterTick>(&msDialogs), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
+	mpWindow = OMalloc<CWindow>("Window Input Tester", pcNativeFactory, OMalloc<CWindowInputTesterTick>(), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 
 	//Only what changed is drawn.  WINDOW_INPUT_TESTER_VERIFY_REDRAW checks every partial paint against drawing all of the
 	//window and logs where they differ.
@@ -100,8 +98,6 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 		//Double clicking a tab other than Input renames it.
 		mpTabNameListener = OMalloc<CTabNameListener>(mpWindow, &msDialogLook, mpTabbed);
 		mpTabbed->GetDoubleClickEvent()->Add(&mpTabNameListener, &CTabNameListener::TabDoubleClicked);
-		msDialogs.pcFileMenu = &mpFileMenuListener;
-		msDialogs.pcTabNames = &mpTabNameListener;
 
 		mpInput = OMalloc<CInput>((CNativeInput*)NULL);
 		mbValid = mpInput->Read((char*)szInputDirectory);
@@ -140,7 +136,6 @@ void CWindowInputTesterApp::Class(void)
 	M_Pointer(mpFileMenuListener);
 	M_Pointer(mpTabNameListener);
 	U_Data(SDialogLook, msDialogLook);
-	U_Data(SWindowInputTesterDialogs, msDialogs);
 	M_Pointer(mpInput);
 	M_Pointer(mpInputSource);
 	U_Data(CComponentInput, mcComponentInput);
@@ -204,8 +199,8 @@ bool CWindowInputTesterApp::Run(void)
 
 	if (mbInputs)
 	{
-		msDialogs.pcFileMenu = NULL;
-		msDialogs.pcTabNames = NULL;
+		mpWindow->CancelPosted(&mpFileMenuListener);
+		mpWindow->CancelPosted(&mpTabNameListener);
 		mpTabbed->GetDoubleClickEvent()->Remove(&mpTabNameListener);
 		mpMenuBar->GetItemClickEvent()->Remove(&mpFileMenuListener);
 		mpWindow->SetComponentInput(NULL);
