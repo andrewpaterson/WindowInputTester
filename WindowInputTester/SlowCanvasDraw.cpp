@@ -1,0 +1,44 @@
+#include "BaseLib/Timer.h"
+#include "StandardLib/ClassDefines.h"
+#include "SlowCanvasDraw.h"
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+//
+//////////////////////////////////////////////////////////////////////////
+void CSlowCanvasDraw::Init(ARGB32 sColour, uint32 uiMilliseconds)
+{
+	PreInit();
+	CClearCanvasDraw::Init(sColour);
+	muiMilliseconds = uiMilliseconds;
+	PostInit();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+//
+//////////////////////////////////////////////////////////////////////////
+void CSlowCanvasDraw::Class(void)
+{
+	CClearCanvasDraw::Class();
+	U_UInt32(muiMilliseconds);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Busy, not asleep, as a slow drawer would be.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSlowCanvasDraw::Draw(Ptr<CCanvas> pCanvas)
+{
+	int64	iUntil;
+
+	iUntil = GetDebugMicroseconds() + (int64)muiMilliseconds * 1000;
+	while (GetDebugMicroseconds() < iUntil)
+	{
+	}
+	return CClearCanvasDraw::Draw(pCanvas);
+}

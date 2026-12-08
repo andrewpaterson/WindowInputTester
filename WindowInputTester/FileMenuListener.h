@@ -62,6 +62,7 @@ public:
 	Ptr<CTabComponent>		AddEditorTab(const char* szName, const char* szText);
 	void					MenuItemClicked(CMenuItem* pcItem);
 	void					ShowDialog(void);
+	void					OpenNamedFile(const char* szFilename);
 
 protected:
 	void					OpenInputTester(void);

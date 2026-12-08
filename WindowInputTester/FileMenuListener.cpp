@@ -247,22 +247,35 @@ void CFileMenuListener::NewEditorTab(void)
 //////////////////////////////////////////////////////////////////////////
 void CFileMenuListener::OpenFile(void)
 {
+	mpChooser = OMalloc<CFileChooser>(mpWindow, mpsLook, "Open File", false, mszLastFile.Text(), gasOpenFileTypes, sizeof(gasOpenFileTypes) / sizeof(SFileChooserType), mpFolderIcon, mpFileIcon);
+	if (mpChooser->Show())
+	{
+		OpenNamedFile(mpChooser->GetChosen());
+	}
+	mpChooser = NULL;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// szFilename opened in a tab of its own, as Open does once it is chosen:
+// a scene (.drg), VRML (.wrl) or text.
+//
+//////////////////////////////////////////////////////////////////////////
+void CFileMenuListener::OpenNamedFile(const char* szFilename)
+{
 	CFileUtil			cFileUtil;
 	CLogToMemory		cLog;
 	Ptr<CScenePage>		pScene;
 	Ptr<CVRMLPage>		pVRML;
 	Ptr<CEditorPage>	pEditor;
-	const char*			szFilename;
 	const char*			szWhat;
 	char				szLog[4096];
 	bool				bRead;
 
-	mpChooser = OMalloc<CFileChooser>(mpWindow, mpsLook, "Open File", false, mszLastFile.Text(), gasOpenFileTypes, sizeof(gasOpenFileTypes) / sizeof(SFileChooserType), mpFolderIcon, mpFileIcon);
-	if (mpChooser->Show())
-	{
-		szFilename = mpChooser->GetChosen();
-		mszLastFile.Set(szFilename);
+	mszLastFile.Set(szFilename);
 
+	{
 		cLog.Start(true);
 		if (cFileUtil.IsExtension(szFilename, "drg", true))
 		{
@@ -303,7 +316,6 @@ void CFileMenuListener::OpenFile(void)
 			AddFileTab(szFilename, pEditor);
 		}
 	}
-	mpChooser = NULL;
 }
 
 

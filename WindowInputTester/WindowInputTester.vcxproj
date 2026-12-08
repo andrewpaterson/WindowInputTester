@@ -123,6 +123,7 @@
     <ClCompile Include="WindowInputTester_Windows.cpp" />
     <ClCompile Include="WindowInputTester_Linux.cpp" />
     <ClCompile Include="WindowInputTesterApp.cpp" />
+    <ClCompile Include="SlowCanvasDraw.cpp" />
     <ClCompile Include="WindowInputTesterTick.cpp" />
     <ClCompile Include="TabNameListener.cpp" />
     <ClCompile Include="FileMenuListener.cpp" />
@@ -142,6 +143,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowInputTesterApp.h" />
+    <ClInclude Include="SlowCanvasDraw.h" />
     <ClInclude Include="WindowInputTesterTick.h" />
     <ClInclude Include="TabNameListener.h" />
     <ClInclude Include="FileMenuListener.h" />

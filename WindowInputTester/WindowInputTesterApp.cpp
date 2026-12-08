@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include "BaseLib/Logger.h"
 #include "BaseLib/TypeNames.h"
 #include "BaseLib/TypeConverter.h"
@@ -10,6 +11,7 @@
 #include "WindowLib/Canvas.h"
 #include "WindowLib/JewelTheme.h"
 #include "WindowLib/Clipboard.h"
+#include "SlowCanvasDraw.h"
 #include "WindowInputTesterApp.h"
 
 
@@ -47,8 +49,18 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 	Ptr<CGridContainer>		pMain;
 	Ptr<CMenuContainer>		pFileMenu;
 	Ptr<CClearCanvasDraw>	pBackground;
+	const char*				szSlow;
 
-	pBackground = OMalloc<CClearCanvasDraw>(0);  //Coloured once there is a theme.
+	//Coloured once there is a theme.  WINDOW_INPUT_TESTER_SLOW_PAINT_MS makes every paint slow, for WindowThreads.txt's measures.
+	szSlow = getenv("WINDOW_INPUT_TESTER_SLOW_PAINT_MS");
+	if (szSlow && (atoi(szSlow) > 0))
+	{
+		pBackground = OMalloc<CSlowCanvasDraw>(0, (uint32)atoi(szSlow));
+	}
+	else
+	{
+		pBackground = OMalloc<CClearCanvasDraw>(0);
+	}
 	mpWindow = OMalloc<CWindow>("Window Input Tester", pcNativeFactory, OMalloc<CWindowInputTesterTick>(&msDialogs), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 
 	//Only what changed is drawn.  WINDOW_INPUT_TESTER_VERIFY_REDRAW checks every partial paint against drawing all of the
@@ -102,6 +114,12 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 		mpWindow->SetComponentInput(&mcComponentInput);
 
 		mpWindow->SetWindowSize(1280, 800);
+
+		//WINDOW_INPUT_TESTER_OPEN=file opens it as File, Open does (a scene for WindowThreads.txt's measures).
+		if (getenv("WINDOW_INPUT_TESTER_OPEN") != NULL)
+		{
+			mpFileMenuListener->OpenNamedFile(getenv("WINDOW_INPUT_TESTER_OPEN"));
+		}
 	}
 	return mbValid;
 }

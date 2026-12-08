@@ -1,4 +1,7 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include "BaseLib/FileUtil.h"
+#include "BaseLib/Timer.h"
 #include "StandardLib/ClassDefines.h"
 #include "SupportLib/PNGWriter.h"
 #include "WindowLib/Window.h"
@@ -22,6 +25,7 @@ void CWindowInputTesterTick::Init(SWindowInputTesterDialogs* psDialogs)
 	CWindowTick::Init();
 	miSnapshotTicks = WINDOW_INPUT_TESTER_SNAPSHOT_TICKS;
 	mpsDialogs = psDialogs;
+	ReadMeasures();
 
 	PostInit();
 }
@@ -35,6 +39,9 @@ void CWindowInputTesterTick::Class(void)
 {
 	CWindowTick::Class();
 	U_Int32(miSnapshotTicks);
+	U_Bool(mbPaintEveryTick);
+	U_Int64(miLongWorkAfter);
+	U_Int64(miLongWorkFor);
 }
 
 
@@ -75,6 +82,8 @@ void CWindowInputTesterTick::Tick(Ptr<CWindow> pWindow, int64 iUpdateTimeInMilli
 		miSnapshotTicks--;
 	}
 
+	Measures(pWindow, iTotalTimeInMillieconds);
+
 	if (mpsDialogs->pcFileMenu)
 	{
 		mpsDialogs->pcFileMenu->ShowDialog();
@@ -82,5 +91,65 @@ void CWindowInputTesterTick::Tick(Ptr<CWindow> pWindow, int64 iUpdateTimeInMilli
 	if (mpsDialogs->pcTabNames)
 	{
 		mpsDialogs->pcTabNames->ShowDialog();
+	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// For CommonLibraries' WindowThreads.txt's measures:
+// WINDOW_INPUT_TESTER_SLOW_PAINT_MS=n paints every tick, each paint kept
+// busy n ms by the background (scene S3); WINDOW_INPUT_TESTER_LONG_WORK=
+// after,for has one tick, after milliseconds, busy for milliseconds
+// without coming back to the loop (scene S6).
+//
+//////////////////////////////////////////////////////////////////////////
+void CWindowInputTesterTick::ReadMeasures(void)
+{
+	const char*	szSlow;
+	const char*	szLong;
+	long long	lliAfter;
+	long long	lliFor;
+
+	szSlow = getenv("WINDOW_INPUT_TESTER_SLOW_PAINT_MS");
+	mbPaintEveryTick = (szSlow != NULL) && (atoi(szSlow) > 0);
+	miLongWorkAfter = -1;
+	miLongWorkFor = 0;
+	szLong = getenv("WINDOW_INPUT_TESTER_LONG_WORK");
+	if (szLong && (sscanf(szLong, "%lld,%lld", &lliAfter, &lliFor) == 2) && (lliAfter >= 0) && (lliFor > 0))
+	{
+		miLongWorkAfter = lliAfter;
+		miLongWorkFor = lliFor;
+	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+//
+//////////////////////////////////////////////////////////////////////////
+void CWindowInputTesterTick::Measures(Ptr<CWindow> pWindow, int64 iTotalTimeInMillieconds)
+{
+	int64	iUntil;
+
+	if (mbPaintEveryTick)
+	{
+		//Painted again at the window's next frame, and ticked after it.
+		pWindow->Invalidate();
+	}
+	if (miLongWorkAfter >= 0)
+	{
+		if (iTotalTimeInMillieconds >= miLongWorkAfter)
+		{
+			iUntil = GetDebugMicroseconds() + miLongWorkFor * 1000;
+			while (GetDebugMicroseconds() < iUntil)
+			{
+			}
+			miLongWorkAfter = -1;
+		}
+		else
+		{
+			pWindow->RequestTick((uint32)(miLongWorkAfter - iTotalTimeInMillieconds));
+		}
 	}
 }
