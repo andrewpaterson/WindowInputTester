@@ -29,6 +29,8 @@ protected:
 	ARGB32						msPressedBorder;
 	ARGB32						msPressedFace;
 	Ptr<CImageCanvasDraw>		mpCelDraw;
+	Ptr<CImage>					mpImage;  //The keys, drawn into again for each cel of the same size (RGBA).
+	Ptr<CImage>					mpCelImage;  //mpCelDraw's cel's image: mpImage in the canvas's colour order (or mpImage itself), with the legends.
 	Ptr<CKeyboard>				mpKeyboard;
 	Ptr<CFont>					mpFont;
 	Ptr<CTextLayout>			mpLayout;

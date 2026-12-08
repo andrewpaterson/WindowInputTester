@@ -3,6 +3,7 @@
 #include "StandardLib/Objects.h"
 #include "SupportLib/ImageDraw.h"
 #include "SupportLib/ImageColourConverter.h"
+#include "SupportLib/ImageCopier.h"
 #include "SupportLib/SimpleTextReader.h"
 #include "WindowLib/Canvas.h"
 #include "WindowLib/Window.h"
@@ -57,6 +58,8 @@ void CKeyboardCanvasDraw::Class(void)
 	U_UInt32(msPressedFace);
 	CCanvasDraw::Class();
 	M_Pointer(mpCelDraw);
+	M_Pointer(mpImage);
+	M_Pointer(mpCelImage);
 	M_Pointer(mpKeyboard);
 	M_Pointer(mpFont);
 	M_Pointer(mpLayout);
@@ -171,7 +174,13 @@ void CKeyboardCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize)
 	fOriginY = (sSize.y - fUnit * sKeyboardSize.y) / 2;
 	fRadius = fUnit * KEYBOARD_KEY_RADIUS;
 
-	pImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
+	//The same images while the size is: a new one each time was a new texture on Vulkan, at each key.
+	if (mpImage.IsNull() || (mpImage->GetWidth() != sSize.x) || (mpImage->GetHeight() != sSize.y))
+	{
+		mpImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
+		mpCelImage = NULL;
+	}
+	pImage = mpImage;
 	pImage->Black();
 
 	cBackground.Init(1.0f, Get8BitRedColour(msBackground) / 255.0f, Get8BitGreenColour(msBackground) / 255.0f, Get8BitBlueColour(msBackground) / 255.0f);
@@ -209,7 +218,16 @@ void CKeyboardCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize)
 	cBorder.Kill();
 	cBackground.Kill();
 
-	pImage = CImageColourConverter::ConvertColour(pImage, pCanvas->GetColourOrder());
+	if (mpCelImage.IsNull())
+	{
+		mpCelImage = CImageColourConverter::ConvertColour(pImage, pCanvas->GetColourOrder());
+		mpCelDraw->SetCel(OMalloc<CImageCel>(mpCelImage));
+	}
+	else if (&mpCelImage != &pImage)
+	{
+		CImageCopier::Copy(pImage, mpCelImage);
+	}
+	pImage = mpCelImage;
 
 	cLegend.Init(1.0f, Get8BitRedColour(msKeyLegend) / 255.0f, Get8BitGreenColour(msKeyLegend) / 255.0f, Get8BitBlueColour(msKeyLegend) / 255.0f);
 	cDraw.Init(&pImage);
@@ -231,7 +249,7 @@ void CKeyboardCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize)
 	cDraw.Kill();
 	cLegend.Kill();
 
-	mpCelDraw->SetCel(OMalloc<CImageCel>(pImage));
+	pImage->Changed();
 	msCelSize = sSize;
 	miCelChanges = mpKeyboard->GetChanges();
 }

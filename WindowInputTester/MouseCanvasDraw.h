@@ -38,6 +38,8 @@ protected:
 	ARGB32					msArrow;
 	ARGB32					msRolledArrow;
 	Ptr<CImageCanvasDraw>	mpCelDraw;
+	Ptr<CImage>				mpImage;  //Drawn into again for each cel of the same size (RGBA).
+	Ptr<CImage>				mpCelImage;  //mpCelDraw's cel's image: mpImage in the canvas's colour order, or mpImage itself.
 	Ptr<CMouse>				mpMouse;
 	SInt32Vec2				msCelSize;  //The canvas size the cel was made for, -1, -1 for none yet.
 	int32					miCelState;  //The mouse's state when the cel was made.

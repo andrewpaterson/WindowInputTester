@@ -5,6 +5,7 @@
 #include "SupportLib/ImageDraw.h"
 #include "SupportLib/VectorPath.h"
 #include "SupportLib/ImageColourConverter.h"
+#include "SupportLib/ImageCopier.h"
 #include "WindowLib/Canvas.h"
 #include "WindowLib/Window.h"
 #include "MouseCanvasDraw.h"
@@ -87,6 +88,8 @@ void CMouseCanvasDraw::Class(void)
 	U_UInt32(msRolledArrow);
 	CCanvasDraw::Class();
 	M_Pointer(mpCelDraw);
+	M_Pointer(mpImage);
+	M_Pointer(mpCelImage);
 	M_Pointer(mpMouse);
 	U_2Int32(msCelSize);
 	U_Int32(miCelState);
@@ -233,7 +236,13 @@ void CMouseCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize, int32 iSt
 	float64				fMotionY;
 	float64				fMaxLength;
 
-	pImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
+	//The same images while the size is: a new one each time was a new texture on Vulkan, as the mouse moved.
+	if (mpImage.IsNull() || (mpImage->GetWidth() != sSize.x) || (mpImage->GetHeight() != sSize.y))
+	{
+		mpImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
+		mpCelImage = NULL;
+	}
+	pImage = mpImage;
 	pImage->Black();
 
 	SetMouseColour(&cBackground, msBackground);
@@ -311,8 +320,16 @@ void CMouseCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize, int32 iSt
 	cBorder.Kill();
 	cBackground.Kill();
 
-	pImage = CImageColourConverter::ConvertColour(pImage, pCanvas->GetColourOrder());
-	mpCelDraw->SetCel(OMalloc<CImageCel>(pImage));
+	if (mpCelImage.IsNull())
+	{
+		mpCelImage = CImageColourConverter::ConvertColour(pImage, pCanvas->GetColourOrder());
+		mpCelDraw->SetCel(OMalloc<CImageCel>(mpCelImage));
+	}
+	else if (&mpCelImage != &pImage)
+	{
+		CImageCopier::Copy(pImage, mpCelImage);
+	}
+	mpCelImage->Changed();
 	msCelSize = sSize;
 	miCelState = iState;
 	msCelArrow = sArrow;
