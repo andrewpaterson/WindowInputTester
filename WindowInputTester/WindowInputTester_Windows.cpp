@@ -2,6 +2,7 @@
 #include <windows.h>
 #include "BaseLib/LeakDetector.h"
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/GlobalMemoryAllocator.h"
 #include "BaseLib/Chars.h"
 #include "StandardLib/Objects.h"
 #include "WinGdiLib/WinGDIWindowFactory.h"
