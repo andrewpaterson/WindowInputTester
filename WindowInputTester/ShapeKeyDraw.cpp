@@ -52,10 +52,12 @@ void CShapeKeyDraw::Free(void)
 //////////////////////////////////////////////////////////////////////////
 void CShapeKeyDraw::Draw(CImageDraw* pcDraw, CKeyboardCanvasDraw* pcKeyboardDraw, float64 fLeft, float64 fTop, float64 fRight, float64 fBottom)
 {
-	float64		x;
-	float64		y;
-	float64		fHalf;
-	float64		fTriangleHalf;
+	float64			x;
+	float64			y;
+	float64			fHalf;
+	float64			fTriangleHalf;
+	SFloat64Vec2	asPoints[4];
+	CVectorPath		cPath;
 
 	x = (fLeft + fRight) / 2;
 	y = (fTop + fBottom) / 2;
@@ -66,6 +68,7 @@ void CShapeKeyDraw::Draw(CImageDraw* pcDraw, CKeyboardCanvasDraw* pcKeyboardDraw
 	}
 	fHalf = (fHalf * SHAPE_KEY_SIZE - SHAPE_KEY_LINE) / 2;
 
+	//Each shape's lines are one path, round capped and joined, so they're blended once where they meet.
 	switch (meShape)
 	{
 	case KS_Circle:
@@ -73,35 +76,52 @@ void CShapeKeyDraw::Draw(CImageDraw* pcDraw, CKeyboardCanvasDraw* pcKeyboardDraw
 		break;
 	case KS_Triangle:
 		fTriangleHalf = fHalf * 1.1547;  //An equilateral triangle as tall as the other shapes is 2/sqrt(3) as wide.
-		pcDraw->DrawStroke(x, y - fHalf, x + fTriangleHalf, y + fHalf, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x + fTriangleHalf, y + fHalf, x - fTriangleHalf, y + fHalf, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x - fTriangleHalf, y + fHalf, x, y - fHalf, SHAPE_KEY_LINE);
+		asPoints[0].Init(x, y - fHalf);
+		asPoints[1].Init(x + fTriangleHalf, y + fHalf);
+		asPoints[2].Init(x - fTriangleHalf, y + fHalf);
+		pcDraw->DrawPolyline(asPoints, 3, true, SHAPE_KEY_LINE, VC_Round, VJ_Round);
 		break;
 	case KS_Square:
-		pcDraw->DrawStroke(x - fHalf, y - fHalf, x + fHalf, y - fHalf, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x + fHalf, y - fHalf, x + fHalf, y + fHalf, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x + fHalf, y + fHalf, x - fHalf, y + fHalf, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x - fHalf, y + fHalf, x - fHalf, y - fHalf, SHAPE_KEY_LINE);
+		asPoints[0].Init(x - fHalf, y - fHalf);
+		asPoints[1].Init(x + fHalf, y - fHalf);
+		asPoints[2].Init(x + fHalf, y + fHalf);
+		asPoints[3].Init(x - fHalf, y + fHalf);
+		pcDraw->DrawPolyline(asPoints, 4, true, SHAPE_KEY_LINE, VC_Round, VJ_Round);
 		break;
 	case KS_Cross:
-		pcDraw->DrawStroke(x - fHalf, y - fHalf, x + fHalf, y + fHalf, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x + fHalf, y - fHalf, x - fHalf, y + fHalf, SHAPE_KEY_LINE);
+		asPoints[0].Init(x - fHalf, y - fHalf);
+		asPoints[1].Init(x + fHalf, y + fHalf);
+		asPoints[2].Init(x + fHalf, y - fHalf);
+		asPoints[3].Init(x - fHalf, y + fHalf);
+		cPath.Init();
+		AddVectorStroke(&cPath, &asPoints[0], &asPoints[1], SHAPE_KEY_LINE / 2);
+		AddVectorStroke(&cPath, &asPoints[2], &asPoints[3], SHAPE_KEY_LINE / 2);
+		pcDraw->DrawPath(&cPath);
+		cPath.Kill();
 		break;
 	case KS_Up:
-		pcDraw->DrawStroke(x - fHalf, y + fHalf / 2, x, y - fHalf / 2, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x, y - fHalf / 2, x + fHalf, y + fHalf / 2, SHAPE_KEY_LINE);
+		asPoints[0].Init(x - fHalf, y + fHalf / 2);
+		asPoints[1].Init(x, y - fHalf / 2);
+		asPoints[2].Init(x + fHalf, y + fHalf / 2);
+		pcDraw->DrawPolyline(asPoints, 3, false, SHAPE_KEY_LINE, VC_Round, VJ_Round);
 		break;
 	case KS_Down:
-		pcDraw->DrawStroke(x - fHalf, y - fHalf / 2, x, y + fHalf / 2, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x, y + fHalf / 2, x + fHalf, y - fHalf / 2, SHAPE_KEY_LINE);
+		asPoints[0].Init(x - fHalf, y - fHalf / 2);
+		asPoints[1].Init(x, y + fHalf / 2);
+		asPoints[2].Init(x + fHalf, y - fHalf / 2);
+		pcDraw->DrawPolyline(asPoints, 3, false, SHAPE_KEY_LINE, VC_Round, VJ_Round);
 		break;
 	case KS_Left:
-		pcDraw->DrawStroke(x + fHalf / 2, y - fHalf, x - fHalf / 2, y, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x - fHalf / 2, y, x + fHalf / 2, y + fHalf, SHAPE_KEY_LINE);
+		asPoints[0].Init(x + fHalf / 2, y - fHalf);
+		asPoints[1].Init(x - fHalf / 2, y);
+		asPoints[2].Init(x + fHalf / 2, y + fHalf);
+		pcDraw->DrawPolyline(asPoints, 3, false, SHAPE_KEY_LINE, VC_Round, VJ_Round);
 		break;
 	case KS_Right:
-		pcDraw->DrawStroke(x - fHalf / 2, y - fHalf, x + fHalf / 2, y, SHAPE_KEY_LINE);
-		pcDraw->DrawStroke(x + fHalf / 2, y, x - fHalf / 2, y + fHalf, SHAPE_KEY_LINE);
+		asPoints[0].Init(x - fHalf / 2, y - fHalf);
+		asPoints[1].Init(x + fHalf / 2, y);
+		asPoints[2].Init(x - fHalf / 2, y + fHalf);
+		pcDraw->DrawPolyline(asPoints, 3, false, SHAPE_KEY_LINE, VC_Round, VJ_Round);
 		break;
 	}
 }
