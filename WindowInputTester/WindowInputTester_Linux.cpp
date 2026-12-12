@@ -1,5 +1,6 @@
 #ifdef LINUX_GNU
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/GlobalMemoryAllocator.h"
 #include "BaseLib/StringHelper.h"
 #include "StandardLib/Objects.h"
 #include "X11Lib/X11WindowFactory.h"
