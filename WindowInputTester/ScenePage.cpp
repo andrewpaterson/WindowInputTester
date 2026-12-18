@@ -27,9 +27,14 @@ void CScenePage::Init(Ptr<CWindow> pWindow, SDialogLook* psLook, Ptr<CFontColour
 	mpView->AddInputAction(IAF_KeyDown, "Space", this, &CScenePage::SpaceAction);
 	mpView->AddInputAction(IAF_KeyDown, "C", this, &CScenePage::CameraAction);
 
-	AddComponent(mpStatus, 0, 0, 1, 1, 1, 0);
-	AddComponent(mpHelp, 0, 1, 1, 1, 1, 0);
+	OMallocHeld<CModifierStackPanel>(mpPanel, pWindow, psLook);
+	mpPanel->GetChangeEvent()->Add(this, &CScenePage::PanelChanged);
+
+	AddComponent(mpStatus, 0, 0, 3, 1, 1, 0);
+	AddComponent(mpHelp, 0, 1, 3, 1, 1, 0);
 	AddComponent(mpView, 0, 2, 1, 1, 1, 1);
+	AddGap(1, 2, psLook->pcTheme->GetMetric(TM_DialogRowGap), 1);
+	AddComponent(mpPanel, 2, 2, 1, 1, 0, 1);
 
 	PostInit();
 }
@@ -46,6 +51,7 @@ void CScenePage::Class(void)
 	M_Pointer(mpStatus);
 	M_Pointer(mpHelp);
 	M_Pointer(mpView);
+	M_Pointer(mpPanel);
 }
 
 
@@ -66,7 +72,19 @@ void CScenePage::Free(void)
 //////////////////////////////////////////////////////////////////////////
 bool CScenePage::ReadScene(const char* szFilename)
 {
-	return mpView->GetDraw()->ReadScene(szFilename);
+	Ptr<CSceneCanvasDraw>		pDraw;
+	Ptr<CArray<CMeshEditor>>	pEditors;
+
+	pDraw = mpView->GetDraw();
+	if (!pDraw->ReadScene(szFilename))
+	{
+		return false;
+	}
+
+	pEditors = OMalloc<CArray<CMeshEditor>>();
+	pDraw->GetScene()->GetMeshEditors(&pEditors);
+	mpPanel->SetEditors(&pEditors, pDraw->GetRadius());
+	return true;
 }
 
 
@@ -105,3 +123,13 @@ void CScenePage::CameraAction(SComponentInputEvent* psEvent)
 	mpView->GetDraw()->StepView((pcInput == NULL) || !pcInput->IsShift());
 }
 
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The panel changed the meshes' stacks: they're drawn again.
+//
+//////////////////////////////////////////////////////////////////////////
+void CScenePage::PanelChanged(CModifierStackPanel* pcPanel)
+{
+	mpView->GetDraw()->SceneChanged(NULL);
+}

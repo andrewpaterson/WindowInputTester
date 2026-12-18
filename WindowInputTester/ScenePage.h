@@ -4,6 +4,7 @@
 #include "WindowLib/Dialog.h"
 #include "WindowLib/GridContainer.h"
 #include "WindowLib/Label.h"
+#include "SceneViewLib/ModifierStackPanel.h"
 #include "SceneViewLib/SceneView.h"
 
 
@@ -12,14 +13,18 @@
 //looks at, the middle or right button's drag pans, the wheel zooms, R switches between Vulkan and the rasteriser and Home
 //puts the view back where its camera started it: those are the view's.  The page adds Space, which pauses and plays the
 //animations, and C and Shift+C, which go to the scene's next and last camera, and the whole scene after its last.
+//
+//On the right of the view is a modifier stack panel (SceneViewLib's CModifierStackPanel) on every mesh in the scene, a
+//distance a share of the scene's radius; each change it makes is drawn.
 class CScenePage : public CGridContainer
 {
 CONSTRUCTABLE(CScenePage);
 DESTRUCTABLE(CScenePage);
 protected:
-	Ptr<CLabel>			mpStatus;
-	Ptr<CLabel>			mpHelp;
-	Ptr<CSceneView>		mpView;
+	Ptr<CLabel>					mpStatus;
+	Ptr<CLabel>					mpHelp;
+	Ptr<CSceneView>				mpView;
+	Ptr<CModifierStackPanel>	mpPanel;
 
 public:
 	void	Init(Ptr<CWindow> pWindow, SDialogLook* psLook, Ptr<CFontColours> pFontColours);
@@ -31,6 +36,7 @@ public:
 
 	void	SpaceAction(SComponentInputEvent* psEvent);
 	void	CameraAction(SComponentInputEvent* psEvent);
+	void	PanelChanged(CModifierStackPanel* pcPanel);
 };
 
 
