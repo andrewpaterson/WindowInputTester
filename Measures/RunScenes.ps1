@@ -47,11 +47,14 @@ $Scenes = @(
 			Prelude = "wait:15000,ctrl+shift+n,wait:1000,text:TextParser.cpp,wait:2000,enter,wait:5000" } },
 	@{ Name = "S2"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer; Env = @{ WINDOW_INPUT_TESTER_OPEN = $Goober };
 		Run = @{ Scene = "Keys"; Keys = @(0x41); Count = 300 } },
-	@{ Name = "S3-10"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer; Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "10" };
+	@{ Name = "S3-10"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer;
+		Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "10"; WINDOW_INPUT_TESTER_OPEN = "none" };
 		Run = @{ Scene = "Keys"; Keys = @(0x41); Count = 200 } },
-	@{ Name = "S3-30"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer; Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "30" };
+	@{ Name = "S3-30"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer;
+		Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "30"; WINDOW_INPUT_TESTER_OPEN = "none" };
 		Run = @{ Scene = "Keys"; Keys = @(0x41); Count = 200 } },
-	@{ Name = "S3-100"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer; Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "100" };
+	@{ Name = "S3-100"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer;
+		Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "100"; WINDOW_INPUT_TESTER_OPEN = "none" };
 		Run = @{ Scene = "Keys"; Keys = @(0x41); Count = 200 } },
 	@{ Name = "S4"; Exe = $Emulator; Dir = $EmulatorDir; Args = $Renderer; Env = @{};
 		Run = @{ Scene = "Drag"; DragMs = 2000; SettleMs = 6000 } },
@@ -61,7 +64,8 @@ $Scenes = @(
 	@{ Name = "S7"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer;
 		Env = @{ WINDOW_INPUT_TESTER_SLOW_PAINT_MS = "600"; WINDOW_INPUT_TESTER_OPEN = "$Root\CommonLibraries\Libraries\WindowLib\WindowThreads.txt" };
 		Run = @{ Scene = "Clicks"; ClickX = 300; ClickY = 300; Count = 12; GapMs = 400; IntervalMs = 1500; SettleMs = 4000 } },
-	@{ Name = "S6"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer; Env = @{ WINDOW_INPUT_TESTER_LONG_WORK = "6000,8000" };
+	@{ Name = "S6"; Exe = $Tester; Dir = $TesterDir; Args = $Renderer;
+		Env = @{ WINDOW_INPUT_TESTER_LONG_WORK = "6000,8000"; WINDOW_INPUT_TESTER_OPEN = "none" };
 		Run = @{ Scene = "LongWork"; WatchMs = 16000; DragAtMs = 10500; SettleMs = 1000 } }  #The drag once Windows says it is hung.
 )
 

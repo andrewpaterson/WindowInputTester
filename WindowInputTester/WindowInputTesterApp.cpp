@@ -1,5 +1,7 @@
 #include <stdlib.h>
 #include "BaseLib/Logger.h"
+#include "BaseLib/FileUtil.h"
+#include "BaseLib/StringHelper.h"
 #include "BaseLib/TypeNames.h"
 #include "BaseLib/TypeConverter.h"
 #include "BaseLib/GlobalMemory.h"
@@ -48,6 +50,8 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 	Ptr<CMenuContainer>		pFileMenu;
 	Ptr<CClearCanvasDraw>	pBackground;
 	const char*				szSlow;
+	const char*				szOpen;
+	CFileUtil				cFileUtil;
 
 	//Coloured once there is a theme.  WINDOW_INPUT_TESTER_SLOW_PAINT_MS makes every paint slow, for WindowThreads.txt's measures.
 	szSlow = getenv("WINDOW_INPUT_TESTER_SLOW_PAINT_MS");
@@ -111,10 +115,20 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 
 		mpWindow->SetWindowSize(1280, 800);
 
-		//WINDOW_INPUT_TESTER_OPEN=file opens it as File, Open does (a scene for WindowThreads.txt's measures).
-		if (getenv("WINDOW_INPUT_TESTER_OPEN") != NULL)
+		//WINDOW_INPUT_TESTER_OPEN=file opens it as File, Open does (a scene for WindowThreads.txt's measures), and
+		//WINDOW_INPUT_TESTER_OPEN=none nothing (the measures of the Input page).  Otherwise the full Goober is opened,
+		//from CommonLibraries beside this repository, if it's there.
+		szOpen = getenv("WINDOW_INPUT_TESTER_OPEN");
+		if (szOpen == NULL)
 		{
-			mpFileMenuListener->OpenNamedFile(getenv("WINDOW_INPUT_TESTER_OPEN"));
+			if (cFileUtil.Exists(WINDOW_INPUT_TESTER_DEFAULT_SCENE))
+			{
+				mpFileMenuListener->OpenNamedFile(WINDOW_INPUT_TESTER_DEFAULT_SCENE);
+			}
+		}
+		else if (StringCompare(szOpen, "none") != 0)
+		{
+			mpFileMenuListener->OpenNamedFile(szOpen);
 		}
 	}
 	return mbValid;

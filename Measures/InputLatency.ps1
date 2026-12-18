@@ -25,7 +25,7 @@ nothing it was given is saved.
 
 Example:
   powershell -ExecutionPolicy Bypass -File InputLatency.ps1 -Exe ..\x64\Release\WindowInputTester.exe -WorkDir ..\WindowInputTester
-      -Out Output\S3-30 -Env @{WINDOW_INPUT_TESTER_SLOW_PAINT_MS='30'} -Scene Keys -Count 300
+      -Out Output\S3-30 -Env @{WINDOW_INPUT_TESTER_SLOW_PAINT_MS='30'; WINDOW_INPUT_TESTER_OPEN='none'} -Scene Keys -Count 300
 #>
 param(
 	[Parameter(Mandatory=$true)][string]$Exe,
