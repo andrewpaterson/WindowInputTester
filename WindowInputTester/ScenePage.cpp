@@ -20,12 +20,13 @@ void CScenePage::Init(Ptr<CWindow> pWindow, SDialogLook* psLook, Ptr<CFontColour
 
 	mpStatus = OMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Text)), "No scene read.");
 	mpStatus->SetAlignment(CSH_Left, CSV_Center);
-	mpHelp = OMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Icon)), "Drag to turn, middle or right drag to pan, wheel to zoom.  Space pauses, R renderer, C and Shift+C change camera, Home view.");
+	mpHelp = OMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Icon)), "Click picks a mesh, drag turns, middle or right drag pans, wheel zooms.  Space pauses, R renderer, C and Shift+C change camera, Home view.");
 	mpHelp->SetAlignment(CSH_Left, CSV_Center);
 
 	mpView = OMalloc<CSceneView>(pWindow, psLook->pcTheme, &mpStatus, SVB_LeftTurns);
 	mpView->AddInputAction(IAF_KeyDown, "Space", this, &CScenePage::SpaceAction);
 	mpView->AddInputAction(IAF_KeyDown, "C", this, &CScenePage::CameraAction);
+	mpView->GetClickEvent()->Add(this, &CScenePage::ViewClicked);
 
 	OMallocHeld<CModifierStackPanel>(mpPanel, pWindow, psLook);
 	mpPanel->GetChangeEvent()->Add(this, &CScenePage::PanelChanged);
@@ -72,19 +73,37 @@ void CScenePage::Free(void)
 //////////////////////////////////////////////////////////////////////////
 bool CScenePage::ReadScene(const char* szFilename)
 {
+	if (!mpView->GetDraw()->ReadScene(szFilename))
+	{
+		return false;
+	}
+	SetPanelEditors(NULL);
+	return true;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The panel acts on the picked editor, or on every one in the scene when
+// none is picked.
+//
+//////////////////////////////////////////////////////////////////////////
+void CScenePage::SetPanelEditors(Ptr<CMeshEditor> pPicked)
+{
 	Ptr<CSceneCanvasDraw>		pDraw;
 	Ptr<CArray<CMeshEditor>>	pEditors;
 
 	pDraw = mpView->GetDraw();
-	if (!pDraw->ReadScene(szFilename))
-	{
-		return false;
-	}
-
 	pEditors = OMalloc<CArray<CMeshEditor>>();
-	pDraw->GetScene()->GetMeshEditors(&pEditors);
+	if (pPicked.IsNotNull())
+	{
+		pEditors->Add(pPicked);
+	}
+	else
+	{
+		pDraw->GetScene()->GetMeshEditors(&pEditors);
+	}
 	mpPanel->SetEditors(&pEditors, pDraw->GetRadius());
-	return true;
 }
 
 
@@ -132,4 +151,20 @@ void CScenePage::CameraAction(SComponentInputEvent* psEvent)
 void CScenePage::PanelChanged(CModifierStackPanel* pcPanel)
 {
 	mpView->GetDraw()->SceneChanged(NULL);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// A click, not a drag: the mesh under it is picked.
+//
+//////////////////////////////////////////////////////////////////////////
+void CScenePage::ViewClicked(CSceneView* pcView)
+{
+	Ptr<CInstanceMesh>	pPicked;
+	SInt32Vec2			sWhere;
+
+	sWhere = pcView->GetClick();
+	pPicked = pcView->GetDraw()->PickAt(sWhere.x, sWhere.y);
+	SetPanelEditors(pPicked.IsNotNull() ? pPicked->mpEditor : Ptr<CMeshEditor>());
 }

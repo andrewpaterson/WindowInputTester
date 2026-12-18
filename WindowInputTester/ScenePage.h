@@ -15,7 +15,8 @@
 //animations, and C and Shift+C, which go to the scene's next and last camera, and the whole scene after its last.
 //
 //On the right of the view is a modifier stack panel (SceneViewLib's CModifierStackPanel) on every mesh in the scene, a
-//distance a share of the scene's radius; each change it makes is drawn.
+//distance a share of the scene's radius; each change it makes is drawn.  A click in the view picks the mesh drawn there,
+//which the status names, and the panel acts on its editor alone; a click on nothing gives the panel every mesh again.
 class CScenePage : public CGridContainer
 {
 CONSTRUCTABLE(CScenePage);
@@ -37,6 +38,10 @@ public:
 	void	SpaceAction(SComponentInputEvent* psEvent);
 	void	CameraAction(SComponentInputEvent* psEvent);
 	void	PanelChanged(CModifierStackPanel* pcPanel);
+	void	ViewClicked(CSceneView* pcView);
+
+protected:
+	void	SetPanelEditors(Ptr<CMeshEditor> pPicked);
 };
 
 
