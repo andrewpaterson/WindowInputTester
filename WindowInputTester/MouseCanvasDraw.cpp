@@ -60,7 +60,7 @@ void CMouseCanvasDraw::Init(Ptr<CMouse> pMouse, Ptr<CWindowTheme> pTheme)
 	msRolledArrow = pTheme->GetColour(TC_AccentHover);
 
 	CCanvasDraw::Init();
-	mpCelDraw = OMalloc<CImageCanvasDraw>(Ptr<CImageCel>(), false);
+	mpCelDraw = OTMalloc<CImageCanvasDraw>(Ptr<CImageCel>(), false);
 	mpMouse = pMouse;
 	msCelSize.Init(-1, -1);
 	miCelState = 0;
@@ -239,7 +239,7 @@ void CMouseCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize, int32 iSt
 	//The same images while the size is: a new one each time was a new texture on Vulkan, as the mouse moved.
 	if (mpImage.IsNull() || (mpImage->GetWidth() != sSize.x) || (mpImage->GetHeight() != sSize.y))
 	{
-		mpImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
+		mpImage = OTMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
 		mpCelImage = NULL;
 	}
 	pImage = mpImage;
@@ -322,8 +322,8 @@ void CMouseCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize, int32 iSt
 
 	if (mpCelImage.IsNull())
 	{
-		mpCelImage = CImageColourConverter::ConvertColour(pImage, pCanvas->GetColourOrder());
-		mpCelDraw->SetCel(OMalloc<CImageCel>(mpCelImage));
+		mpCelImage = CImageColourConverter::ConvertColour(LT_Transient, pImage, pCanvas->GetColourOrder());
+		mpCelDraw->SetCel(OTMalloc<CImageCel>(mpCelImage));
 	}
 	else if (&mpCelImage != &pImage)
 	{

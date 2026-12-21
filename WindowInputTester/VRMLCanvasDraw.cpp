@@ -16,8 +16,8 @@ void CVRMLCanvasDraw::Init(Ptr<CWindowTheme> pTheme)
 	PreInit();
 
 	CCanvasDraw::Init();
-	mpCelDraw = OMalloc<CImageCanvasDraw>(Ptr<CImageCel>(), false);
-	mpMesh = OMalloc<CRasterMesh>();
+	mpCelDraw = OTMalloc<CImageCanvasDraw>(Ptr<CImageCel>(), false);
+	mpMesh = OTMalloc<CRasterMesh>();
 	mcCamera.Init();
 	mcRasteriser.Init();
 	mcRasteriser.SetFilter(RF_Bilinear);
@@ -107,8 +107,8 @@ bool CVRMLCanvasDraw::Draw(Ptr<CCanvas> pCanvas)
 		{
 			mcTarget.Kill();
 		}
-		mpImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_BLUE, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_RED, IMAGE_IGNORED, CHANNEL_STOP);
-		mpCelDraw->SetCel(OMalloc<CImageCel>(mpImage));
+		mpImage = OTMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_BLUE, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_RED, IMAGE_IGNORED, CHANNEL_STOP);
+		mpCelDraw->SetCel(OTMalloc<CImageCel>(mpImage));
 		if (!mcTarget.Init((uint32*)mpImage->GetData(), sSize.x, sSize.y, sSize.x))
 		{
 			return false;

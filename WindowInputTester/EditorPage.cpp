@@ -23,26 +23,26 @@ void CEditorPage::Init(Ptr<CWindow> pWindow, Ptr<CWindowTheme> pTheme, Ptr<CFont
 	SetAlignment(CSH_Stretch, CSV_Stretch);
 	mszFilename.Init();
 
-	mpTextArea = OMalloc<CTextArea>(pWindow, pTheme, pFontColours, szText);
+	mpTextArea = OTMalloc<CTextArea>(pWindow, pTheme, pFontColours, szText);
 	mpTextArea->SetColour(pTheme->GetColour(TC_Text));
 	mpTextArea->SetWordWrap(true);
 	mpTextArea->SetAlignment(CSH_Stretch, CSV_Stretch);
 
-	pScroll = OMalloc<CScrollPane>(pWindow, pTheme);
+	pScroll = OTMalloc<CScrollPane>(pWindow, pTheme);
 	pScroll->SetAlignment(CSH_Stretch, CSV_Stretch);
 	pScroll->SetPolicy(SBO_Horizontal, SPP_Never);
 	pScroll->SetContent(mpTextArea);
 
-	pBackground = OMalloc<CCanvas>(pWindow, OMalloc<CClearCanvasDraw>(pTheme->GetColour(TC_Editor)));
+	pBackground = OTMalloc<CCanvas>(pWindow, OTMalloc<CClearCanvasDraw>(pTheme->GetColour(TC_Editor)));
 	pBackground->SetAlignment(CSH_Stretch, CSV_Stretch);
 	AddComponent(pBackground);
 	AddComponent(pScroll);
 
-	mpInsertMenu = OMalloc<CMenuContainer>(pWindow, pTheme);
+	mpInsertMenu = OTMalloc<CMenuContainer>(pWindow, pTheme);
 	mpInsertMenu->AddItem("Hello");
 	mpInsertMenu->AddItem("World");
 	mpInsertMenu->AddItem("The quick brown fox");
-	mpMenu = OMalloc<CMenuContainer>(pWindow, pTheme);
+	mpMenu = OTMalloc<CMenuContainer>(pWindow, pTheme);
 	mpCut = mpMenu->AddItem("Cut");
 	mpCopy = mpMenu->AddItem("Copy");
 	mpPaste = mpMenu->AddItem("Paste");

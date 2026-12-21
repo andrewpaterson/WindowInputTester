@@ -161,7 +161,7 @@ bool CKeyboard::Load(CObjectReader* pcFile)
 //////////////////////////////////////////////////////////////////////////
 void CKeyboard::AddKey(float32 x, float32 y, float32 fWidth, float32 fHeight, const char* szText, const char* szInputName)
 {
-	maKeys.Add(OMalloc<CKey>(x, y, fWidth, fHeight, OMalloc<CTextKeyDraw>(szText), szInputName));
+	maKeys.Add(OTMalloc<CKey>(x, y, fWidth, fHeight, OTMalloc<CTextKeyDraw>(szText), szInputName));
 }
 
 
@@ -172,7 +172,7 @@ void CKeyboard::AddKey(float32 x, float32 y, float32 fWidth, float32 fHeight, co
 //////////////////////////////////////////////////////////////////////////
 void CKeyboard::AddKey(float32 x, float32 y, EKeyShape eShape, const char* szInputName)
 {
-	maKeys.Add(OMalloc<CKey>(x, y, 1.0f, 1.0f, OMalloc<CShapeKeyDraw>(eShape), szInputName));
+	maKeys.Add(OTMalloc<CKey>(x, y, 1.0f, 1.0f, OTMalloc<CShapeKeyDraw>(eShape), szInputName));
 }
 
 

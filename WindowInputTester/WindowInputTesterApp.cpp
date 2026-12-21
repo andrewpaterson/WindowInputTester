@@ -57,13 +57,13 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 	szSlow = getenv("WINDOW_INPUT_TESTER_SLOW_PAINT_MS");
 	if (szSlow && (atoi(szSlow) > 0))
 	{
-		pBackground = OMalloc<CSlowCanvasDraw>(0, (uint32)atoi(szSlow));
+		pBackground = OTMalloc<CSlowCanvasDraw>(0, (uint32)atoi(szSlow));
 	}
 	else
 	{
-		pBackground = OMalloc<CClearCanvasDraw>(0);
+		pBackground = OTMalloc<CClearCanvasDraw>(0);
 	}
-	mpWindow = OMalloc<CWindow>("Window Input Tester", pcNativeFactory, OMalloc<CWindowInputTesterTick>(), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
+	mpWindow = OTMalloc<CWindow>("Window Input Tester", pcNativeFactory, OTMalloc<CWindowInputTesterTick>(), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 
 	//Only what changed is drawn.  WINDOW_INPUT_TESTER_VERIFY_REDRAW checks every partial paint against drawing all of the
 	//window and logs where they differ.
@@ -71,42 +71,42 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 	mpWindow->SetVerifyRedraw(getenv("WINDOW_INPUT_TESTER_VERIFY_REDRAW") != NULL);
 
 	//The font is white and coloured as it is drawn.
-	pWhite = ReadTrueTypeFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
+	pWhite = ReadTrueTypeFont(LT_Transient, "Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
 	mbValid = pWhite.IsNotNull();
 	if (mbValid)
 	{
-		mpFontColours = OMalloc<CFontColours>(pWhite);
+		mpFontColours = OTMalloc<CFontColours>(pWhite);
 		mpTheme = CJewelTheme::CreateDarkTheme(mpWindow, mpFontColours);
 		pBackground->SetColour(mpTheme->GetColour(TC_Panel));
 		msDialogLook.pcTheme = &mpTheme;
 		msDialogLook.pcDimFont = &mpFontColours->GetFont(mpTheme->GetColour(TC_Icon));
-		mpPasteHistory = OMalloc<CPasteHistoryDialog>(mpWindow, &msDialogLook, mpTheme->GetFont());
+		mpPasteHistory = OTMalloc<CPasteHistoryDialog>(mpWindow, &msDialogLook, mpTheme->GetFont());
 		mpWindow->GetClipboard()->GetHistory()->SetChooser(&mpPasteHistory);
-		mpTabbed = OMalloc<CTabbedContainer>(mpWindow, mpTheme);
+		mpTabbed = OTMalloc<CTabbedContainer>(mpWindow, mpTheme);
 		mpTabbed->SetAlignment(CSH_Stretch, CSV_Stretch);
 
 		//The menu bar along the top over the tabs.
-		mpMenuBar = OMalloc<CMenuBar>(mpWindow, mpTheme);
+		mpMenuBar = OTMalloc<CMenuBar>(mpWindow, mpTheme);
 		mpMenuBar->SetAlignment(CSH_Stretch, CSV_Stretch);
-		pFileMenu = OMalloc<CMenuContainer>(mpWindow, mpTheme);
+		pFileMenu = OTMalloc<CMenuContainer>(mpWindow, mpTheme);
 		mpMenuBar->AddMenu("File", pFileMenu);
-		pMain = OMalloc<CGridContainer>(mpWindow);
+		pMain = OTMalloc<CGridContainer>(mpWindow);
 		pMain->AddComponent(mpMenuBar, 0, 0, 1, 1, 1, 0);
 		pMain->AddComponent(mpTabbed, 0, 1, 1, 1, 1, 1);
 		mpWindow->SetContainer(pMain);
 
 		//No tab is open to start with: File's Input Tester, New and Open make them.
-		mpFileMenuListener = OMalloc<CFileMenuListener>(mpWindow, &msDialogLook, mpFontColours, mpTabbed, pFileMenu);
+		mpFileMenuListener = OTMalloc<CFileMenuListener>(mpWindow, &msDialogLook, mpFontColours, mpTabbed, pFileMenu);
 		mpMenuBar->GetItemClickEvent()->Add(&mpFileMenuListener, &CFileMenuListener::MenuItemClicked);
 
 		//Double clicking a tab other than Input renames it.
-		mpTabNameListener = OMalloc<CTabNameListener>(mpWindow, &msDialogLook, mpTabbed);
+		mpTabNameListener = OTMalloc<CTabNameListener>(mpWindow, &msDialogLook, mpTabbed);
 		mpTabbed->GetDoubleClickEvent()->Add(&mpTabNameListener, &CTabNameListener::TabDoubleClicked);
 
-		mpInput = OMalloc<CInput>((CNativeInput*)NULL);
+		mpInput = OTMalloc<CInput>((CNativeInput*)NULL);
 		mbValid = mpInput->Read((char*)szInputDirectory);
 		mpInput->AddNativeInput(pcNativeInput);
-		mpInputSource = OMalloc<CWindowInputSource>(mpInput);
+		mpInputSource = OTMalloc<CWindowInputSource>(mpInput);
 		mcComponentInput.Init(&mpInputSource, &mpWindow);
 		mbInputs = true;
 		mcComponentInput.AddKeyboards();
@@ -271,7 +271,7 @@ bool RunWindowInputTesterApp(CNativeWindowFactory* pcNativeFactory, CNativeInput
 	//Validating every object each time one changes is too slow for the text's glyphs.  They are validated once at the end.
 	gcObjects.DisableValidation();
 
-	pApp = OMalloc<CWindowInputTesterApp>();
+	pApp = OTMalloc<CWindowInputTesterApp>();
 	ORoot()->Add(pApp);
 	bResult = pApp->Setup(pcNativeFactory, pcNativeInput, szInputDirectory) && pApp->Run();
 	ORoot()->Remove(pApp);

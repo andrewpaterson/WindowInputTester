@@ -32,11 +32,11 @@ void CKeyboardCanvasDraw::Init(Ptr<CKeyboard> pKeyboard, Ptr<CFont> pFont, Ptr<C
 	msPressedFace = pTheme->GetColour(TC_ListSelected);
 
 	CCanvasDraw::Init();
-	mpCelDraw = OMalloc<CImageCanvasDraw>(Ptr<CImageCel>(), false);
+	mpCelDraw = OTMalloc<CImageCanvasDraw>(Ptr<CImageCel>(), false);
 	mpKeyboard = pKeyboard;
 	mpFont = pFont;
-	mpLayout = OMalloc<CTextLayout>();
-	mpGlyphs = OMalloc<CGlyphListFontDraw>();
+	mpLayout = OTMalloc<CTextLayout>();
+	mpGlyphs = OTMalloc<CGlyphListFontDraw>();
 	msCelSize.Init(-1, -1);
 	miCelChanges = 0;
 
@@ -177,7 +177,7 @@ void CKeyboardCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize)
 	//The same images while the size is: a new one each time was a new texture on Vulkan, at each key.
 	if (mpImage.IsNull() || (mpImage->GetWidth() != sSize.x) || (mpImage->GetHeight() != sSize.y))
 	{
-		mpImage = OMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
+		mpImage = OTMalloc<CImage>(sSize.x, sSize.y, PT_uint8, IMAGE_DIFFUSE_RED, IMAGE_DIFFUSE_GREEN, IMAGE_DIFFUSE_BLUE, IMAGE_OPACITY, CHANNEL_STOP);
 		mpCelImage = NULL;
 	}
 	pImage = mpImage;
@@ -220,8 +220,8 @@ void CKeyboardCanvasDraw::MakeCel(Ptr<CCanvas> pCanvas, SInt32Vec2 sSize)
 
 	if (mpCelImage.IsNull())
 	{
-		mpCelImage = CImageColourConverter::ConvertColour(pImage, pCanvas->GetColourOrder());
-		mpCelDraw->SetCel(OMalloc<CImageCel>(mpCelImage));
+		mpCelImage = CImageColourConverter::ConvertColour(LT_Transient, pImage, pCanvas->GetColourOrder());
+		mpCelDraw->SetCel(OTMalloc<CImageCel>(mpCelImage));
 	}
 	else if (&mpCelImage != &pImage)
 	{
@@ -281,7 +281,7 @@ void CKeyboardCanvasDraw::DrawText(CImageDraw* pcDraw, const char* szText, int32
 
 	cUTF8.Init((char*)szText);
 	cReader.Init(&mpFont);
-	pText = cReader.Read(&cUTF8, false);
+	pText = cReader.Read(LT_Transient, &cUTF8, false);
 	cReader.Kill();
 	cUTF8.Kill();
 	if (pText.IsNull())

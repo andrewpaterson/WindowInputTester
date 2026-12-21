@@ -23,7 +23,7 @@ bool AskTabName(Ptr<CWindow> pOwner, SDialogLook* psLook, const char* szTitle, c
 	bool				bResult;
 
 	//Nothing else holds the dialog so it's in the root while it's shown.
-	pDialog = OMalloc<CDialog>(pOwner, psLook, szTitle);
+	pDialog = OTMalloc<CDialog>(pOwner, psLook, szTitle);
 	ORoot()->Add(pDialog);
 	pName = pDialog->AddTextField("Name", szName);
 	bResult = pDialog->Show(TAB_NAME_DIALOG_WIDTH) && (pName->GetText()[0] != '\0');

@@ -18,17 +18,17 @@ void CScenePage::Init(Ptr<CWindow> pWindow, SDialogLook* psLook, Ptr<CFontColour
 	CGridContainer::Init(pWindow);
 	SetAlignment(CSH_Stretch, CSV_Stretch);
 
-	mpStatus = OMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Text)), "No scene read.");
+	mpStatus = OTMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Text)), "No scene read.");
 	mpStatus->SetAlignment(CSH_Left, CSV_Center);
-	mpHelp = OMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Icon)), "Click picks a mesh, drag turns, middle or right drag pans, wheel zooms.  Space pauses, R renderer, C and Shift+C change camera, Home view.");
+	mpHelp = OTMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Icon)), "Click picks a mesh, drag turns, middle or right drag pans, wheel zooms.  Space pauses, R renderer, C and Shift+C change camera, Home view.");
 	mpHelp->SetAlignment(CSH_Left, CSV_Center);
 
-	mpView = OMalloc<CSceneView>(pWindow, psLook->pcTheme, &mpStatus, SVB_LeftTurns);
+	mpView = OTMalloc<CSceneView>(pWindow, psLook->pcTheme, &mpStatus, SVB_LeftTurns);
 	mpView->AddInputAction(IAF_KeyDown, "Space", this, &CScenePage::SpaceAction);
 	mpView->AddInputAction(IAF_KeyDown, "C", this, &CScenePage::CameraAction);
 	mpView->GetClickEvent()->Add(this, &CScenePage::ViewClicked);
 
-	OMallocHeld<CModifierStackPanel>(mpPanel, pWindow, psLook);
+	OTMallocHeld<CModifierStackPanel>(mpPanel, pWindow, psLook);
 	mpPanel->GetChangeEvent()->Add(this, &CScenePage::PanelChanged);
 
 	AddComponent(mpStatus, 0, 0, 3, 1, 1, 0);
@@ -94,7 +94,7 @@ void CScenePage::SetPanelEditors(Ptr<CMeshEditor> pPicked)
 	Ptr<CArray<CMeshEditor>>	pEditors;
 
 	pDraw = mpView->GetDraw();
-	pEditors = OMalloc<CArray<CMeshEditor>>();
+	pEditors = OTMalloc<CArray<CMeshEditor>>();
 	if (pPicked.IsNotNull())
 	{
 		pEditors->Add(pPicked);

@@ -18,7 +18,7 @@ static Ptr<CCanvas> CreateInputCanvas(Ptr<CWindow> pWindow, Ptr<CCanvasDraw> pDr
 {
 	Ptr<CCanvas>	pCanvas;
 
-	pCanvas = OMalloc<CCanvas>(pWindow, pDraw);
+	pCanvas = OTMalloc<CCanvas>(pWindow, pDraw);
 	pCanvas->SetAlignment(CSH_Stretch, CSV_Stretch);
 	return pCanvas;
 }
@@ -41,12 +41,12 @@ void CInputPage::Init(Ptr<CWindow> pWindow, Ptr<CWindowTheme> pTheme)
 	SetAlignment(CSH_Stretch, CSV_Stretch);
 	SetCanGetFocus(true);
 
-	pMouse = OMalloc<CMouse>();
-	pMouseCanvas = CreateInputCanvas(pWindow, OMalloc<CMouseCanvasDraw>(pMouse, pTheme));
+	pMouse = OTMalloc<CMouse>();
+	pMouseCanvas = CreateInputCanvas(pWindow, OTMalloc<CMouseCanvasDraw>(pMouse, pTheme));
 	AddComponent(pMouseCanvas, 0, 0, 1, 1, 1, 1);
-	AddComponent(CreateInputCanvas(pWindow, OMalloc<CClearCanvasDraw>(pTheme->GetColour(TC_Editor))), 1, 0, 1, 1, 1, 1);
-	pKeyboard = OMalloc<CKeyboard>();
-	pKeyboardCanvas = CreateInputCanvas(pWindow, OMalloc<CKeyboardCanvasDraw>(pKeyboard, pTheme->GetFont(), pTheme));
+	AddComponent(CreateInputCanvas(pWindow, OTMalloc<CClearCanvasDraw>(pTheme->GetColour(TC_Editor))), 1, 0, 1, 1, 1, 1);
+	pKeyboard = OTMalloc<CKeyboard>();
+	pKeyboardCanvas = CreateInputCanvas(pWindow, OTMalloc<CKeyboardCanvasDraw>(pKeyboard, pTheme->GetFont(), pTheme));
 	AddComponent(pKeyboardCanvas, 0, 1, 2, 1, 1, 1);
 
 	pMouseCanvas->SetDrawnEveryPaint(true);

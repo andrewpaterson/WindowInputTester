@@ -127,7 +127,7 @@ void CFileMenuListener::Free(void)
 //////////////////////////////////////////////////////////////////////////
 Ptr<CTabComponent> CFileMenuListener::AddEditorTab(const char* szName, const char* szText)
 {
-	return mpTabbed->AddTab(szName, OMalloc<CEditorPage>(mpWindow, mpsLook->pcTheme, mpFontColours, szText), NULL, true);
+	return mpTabbed->AddTab(szName, OTMalloc<CEditorPage>(mpWindow, mpsLook->pcTheme, mpFontColours, szText), NULL, true);
 }
 
 
@@ -213,7 +213,7 @@ void CFileMenuListener::OpenInputTester(void)
 	}
 	if (pTab.IsNull())
 	{
-		pPage = OMalloc<CInputPage>(mpWindow, mpsLook->pcTheme);
+		pPage = OTMalloc<CInputPage>(mpWindow, mpsLook->pcTheme);
 		pTab = mpTabbed->AddTab("Input", pPage, mpKeyboardIcon, true);
 	}
 	mpTabbed->Select(pTab);
@@ -251,7 +251,7 @@ void CFileMenuListener::NewEditorTab(void)
 //////////////////////////////////////////////////////////////////////////
 void CFileMenuListener::OpenFile(void)
 {
-	mpChooser = OMalloc<CFileChooser>(mpWindow, mpsLook, "Open File", false, mszLastFile.Text(), gasOpenFileTypes, sizeof(gasOpenFileTypes) / sizeof(SFileChooserType), mpFolderIcon, mpFileIcon);
+	mpChooser = OTMalloc<CFileChooser>(mpWindow, mpsLook, "Open File", false, mszLastFile.Text(), gasOpenFileTypes, sizeof(gasOpenFileTypes) / sizeof(SFileChooserType), mpFolderIcon, mpFileIcon);
 	if (mpChooser->Show())
 	{
 		OpenNamedFile(mpChooser->GetChosen());
@@ -284,19 +284,19 @@ void CFileMenuListener::OpenNamedFile(const char* szFilename)
 		if (cFileUtil.IsExtension(szFilename, "drg", true))
 		{
 			szWhat = "a scene file.  Old Dragon files have to be converted to scene files first";
-			pScene = OMalloc<CScenePage>(mpWindow, mpsLook, mpFontColours);
+			pScene = OTMalloc<CScenePage>(mpWindow, mpsLook, mpFontColours);
 			bRead = pScene->ReadScene(szFilename);
 		}
 		else if (cFileUtil.IsExtension(szFilename, "wrl", true))
 		{
 			szWhat = "VRML";
-			pVRML = OMalloc<CVRMLPage>(mpWindow, mpsLook, mpFontColours);
+			pVRML = OTMalloc<CVRMLPage>(mpWindow, mpsLook, mpFontColours);
 			bRead = pVRML->LoadVRML(szFilename);
 		}
 		else
 		{
 			szWhat = "text";
-			pEditor = OMalloc<CEditorPage>(mpWindow, mpsLook->pcTheme, mpFontColours, "");
+			pEditor = OTMalloc<CEditorPage>(mpWindow, mpsLook->pcTheme, mpFontColours, "");
 			bRead = pEditor->LoadText(szFilename);
 		}
 		cLog.Stop(szLog, sizeof(szLog));
@@ -345,7 +345,7 @@ void CFileMenuListener::ReportUnreadable(const char* szFilename, const char* szW
 	szMessage.Append(" couldn't be read as ");
 	szMessage.Append(szWhat);
 	szMessage.Append(".");
-	pMessage = OMalloc<CMessageDialog>(mpWindow, mpsLook, "Can't Open File", szMessage.Text());
+	pMessage = OTMalloc<CMessageDialog>(mpWindow, mpsLook, "Can't Open File", szMessage.Text());
 	pMessage->GetDialog()->SetCancelCaption(NULL);
 	szMessage.Kill();
 	szName.Kill();
@@ -430,7 +430,7 @@ void CFileMenuListener::SaveFile(void)
 		szName.Kill();
 	}
 
-	mpChooser = OMalloc<CFileChooser>(mpWindow, mpsLook, "Save File", true, szStart.Text(), gasTextFileTypes, sizeof(gasTextFileTypes) / sizeof(SFileChooserType), mpFolderIcon, mpFileIcon);
+	mpChooser = OTMalloc<CFileChooser>(mpWindow, mpsLook, "Save File", true, szStart.Text(), gasTextFileTypes, sizeof(gasTextFileTypes) / sizeof(SFileChooserType), mpFolderIcon, mpFileIcon);
 	if (mpChooser->Show())
 	{
 		szFilename = mpChooser->GetChosen();

@@ -24,11 +24,11 @@ void CVRMLPage::Init(Ptr<CWindow> pWindow, SDialogLook* psLook, Ptr<CFontColours
 	msLastPointer.Init(0, 0);
 	mbMiddleDragged = false;
 
-	mpStatus = OMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Text)), "No VRML file loaded.");
+	mpStatus = OTMalloc<CLabel>(pWindow, pFontColours->GetFont(psLook->pcTheme->GetColour(TC_Text)), "No VRML file loaded.");
 	mpStatus->SetAlignment(CSH_Left, CSV_Center);
 
-	mpDraw = OMalloc<CVRMLCanvasDraw>(psLook->pcTheme);
-	mpCanvas = OMalloc<CCanvas>(pWindow, mpDraw);
+	mpDraw = OTMalloc<CVRMLCanvasDraw>(psLook->pcTheme);
+	mpCanvas = OTMalloc<CCanvas>(pWindow, mpDraw);
 	mpCanvas->SetAlignment(CSH_Stretch, CSV_Stretch);
 	mpCanvas->SetCanGetFocus(true);
 	mpCanvas->AddInputAction(IAF_Movement, NULL, this, &CVRMLPage::MovementAction);
@@ -87,7 +87,7 @@ bool CVRMLPage::LoadVRML(const char* szFilename)
 	szStatus.Init(szName.Text());
 
 	iStart = GetDebugTickCount();
-	pMesh = OMalloc<CMesh>();
+	pMesh = OTMalloc<CMesh>();
 	bResult = ReadMesh(pMesh, szFilename, MT_VRML);
 	if (bResult)
 	{
