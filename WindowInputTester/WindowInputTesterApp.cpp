@@ -71,7 +71,7 @@ bool CWindowInputTesterApp::Setup(CNativeWindowFactory* pcNativeFactory, CNative
 	mpWindow->SetVerifyRedraw(getenv("WINDOW_INPUT_TESTER_VERIFY_REDRAW") != NULL);
 
 	//The font is white and coloured as it is drawn.
-	pWhite = ReadTrueTypeFont(LT_Transient, "Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
+	pWhite = ReadTrueTypeFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
 	mbValid = pWhite.IsNotNull();
 	if (mbValid)
 	{
