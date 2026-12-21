@@ -2,125 +2,140 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="WindowInputTester_Windows.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="WindowInputTester_Linux.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="WindowInputTesterApp.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="SlowCanvasDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="WindowInputTesterTick.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="TabNameListener.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Menus</Filter>
     </ClCompile>
     <ClCompile Include="FileMenuListener.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Menus</Filter>
     </ClCompile>
     <ClCompile Include="EditorPage.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClCompile>
     <ClCompile Include="InputPage.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClCompile>
     <ClCompile Include="ScenePage.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClCompile>
     <ClCompile Include="VRMLCanvasDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClCompile>
     <ClCompile Include="VRMLPage.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClCompile>
     <ClCompile Include="Key.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClCompile>
     <ClCompile Include="Keyboard.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClCompile>
     <ClCompile Include="KeyboardCanvasDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClCompile>
     <ClCompile Include="MouseCanvasDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Mouse</Filter>
     </ClCompile>
     <ClCompile Include="Mouse.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Mouse</Filter>
     </ClCompile>
     <ClCompile Include="KeyDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClCompile>
     <ClCompile Include="TextKeyDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClCompile>
     <ClCompile Include="ShapeKeyDraw.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowInputTesterApp.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
     <ClInclude Include="SlowCanvasDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
     <ClInclude Include="WindowInputTesterTick.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
     <ClInclude Include="TabNameListener.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Menus</Filter>
     </ClInclude>
     <ClInclude Include="FileMenuListener.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Menus</Filter>
     </ClInclude>
     <ClInclude Include="EditorPage.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClInclude>
     <ClInclude Include="InputPage.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClInclude>
     <ClInclude Include="ScenePage.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClInclude>
     <ClInclude Include="VRMLCanvasDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClInclude>
     <ClInclude Include="VRMLPage.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Pages</Filter>
     </ClInclude>
     <ClInclude Include="Key.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClInclude>
     <ClInclude Include="Keyboard.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClInclude>
     <ClInclude Include="KeyboardCanvasDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClInclude>
     <ClInclude Include="MouseCanvasDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Mouse</Filter>
     </ClInclude>
     <ClInclude Include="Mouse.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Mouse</Filter>
     </ClInclude>
     <ClInclude Include="KeyDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClInclude>
     <ClInclude Include="TextKeyDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClInclude>
     <ClInclude Include="ShapeKeyDraw.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Keyboard</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">
       <UniqueIdentifier>{5A0C7E2B-3D41-4F8A-9B6E-1C2D3E4F5A6B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\App">
+      <UniqueIdentifier>{7080B0D2-7DA9-4F69-9FEA-0288F63409B7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Menus">
+      <UniqueIdentifier>{DB159B4E-4BD6-4E49-B572-3A05F31B631C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Pages">
+      <UniqueIdentifier>{449C2F03-257F-4BEE-BF3E-03AA18498684}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Keyboard">
+      <UniqueIdentifier>{49608137-27C3-4370-9973-FC466AFF24C2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Mouse">
+      <UniqueIdentifier>{79BF89FF-5D4D-4F6D-9CCD-91C75FE751B9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
