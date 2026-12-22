@@ -2,6 +2,7 @@
 #include "BaseLib/StringHelper.h"
 #include "BaseLib/TextFile.h"
 #include "StandardLib/ClassDefines.h"
+#include "StandardLib/Objects.h"
 #include "WindowLib/Canvas.h"
 #include "WindowLib/ClearCanvasDraw.h"
 #include "WindowLib/ScrollPane.h"

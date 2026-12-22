@@ -1,5 +1,6 @@
 #include "BaseLib/StringHelper.h"
 #include "StandardLib/ClassDefines.h"
+#include "StandardLib/Objects.h"
 #include "WindowLib/Canvas.h"
 #include "WindowLib/ClearCanvasDraw.h"
 #include "Keyboard.h"
