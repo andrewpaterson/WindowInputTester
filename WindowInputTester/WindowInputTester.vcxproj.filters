@@ -17,10 +17,10 @@
       <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="TabNameListener.cpp">
-      <Filter>Source\Menus</Filter>
+      <Filter>Source\Listeners</Filter>
     </ClCompile>
     <ClCompile Include="FileMenuListener.cpp">
-      <Filter>Source\Menus</Filter>
+      <Filter>Source\Listeners</Filter>
     </ClCompile>
     <ClCompile Include="EditorPage.cpp">
       <Filter>Source\Pages</Filter>
@@ -73,10 +73,10 @@
       <Filter>Source\App</Filter>
     </ClInclude>
     <ClInclude Include="TabNameListener.h">
-      <Filter>Source\Menus</Filter>
+      <Filter>Source\Listeners</Filter>
     </ClInclude>
     <ClInclude Include="FileMenuListener.h">
-      <Filter>Source\Menus</Filter>
+      <Filter>Source\Listeners</Filter>
     </ClInclude>
     <ClInclude Include="EditorPage.h">
       <Filter>Source\Pages</Filter>
@@ -125,7 +125,7 @@
     <Filter Include="Source\App">
       <UniqueIdentifier>{7080B0D2-7DA9-4F69-9FEA-0288F63409B7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Menus">
+    <Filter Include="Source\Listeners">
       <UniqueIdentifier>{DB159B4E-4BD6-4E49-B572-3A05F31B631C}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source\Pages">
